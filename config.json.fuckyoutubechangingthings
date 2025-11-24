@@ -1,0 +1,29 @@
+{
+  "database": {
+    "connection_info": "mysql+mysqldb://elesjuan:dMMtrwUg6GkkLD3y@127.0.0.1:3306/mydatabase?charset=utf8mb4"
+  },
+  "base": {
+    "download_dir": "/media/storage/Plex/Youtube/tmp/youtube-dl",
+    "download_lockfile": "/media/storage/Plex/Youtube/tmp/yt-backup-lockfiles",
+    "channel_naming": "%channel_name [%channel_id]",
+    "proxy_restart_command": "docker restart proxy_container"
+  },
+  "rclone": {
+    "binary_path": "/usr/bin/rclone",
+    "config_path": "/home/elesjuan/.config/rclone/rclone.conf",
+    "move_or_copy": "move",
+    "upload_base_path": "youtube-dl",
+    "upload_target": "/media/storage/Plex/Youtube/"
+  },
+  "youtube-dl": {
+    "binary_path": "/home/elesjuan/.local/bin/yt-dlp",
+    "download-archive": "/home/elesjuan/archive.list",
+    "video-format": "bestvideo+bestaudio/best",
+    "naming-format": "%(uploader)s.%(upload_date)s.%(title)s.%(resolution)s.%(id)s.%(ext)s",
+    "additional-options": "--write-sub --write-auto-sub --sub-lang en --sub-format srt/best --write-info-json --add-metadata --write-thumbnail --geo-bypass --extractor-args \"youtube:player-client=default,tv_simply\"",
+    "min_sleep_interval": 5,
+    "max_sleep_interval": 60,
+    "proxy": ""
+  }
+}
+
